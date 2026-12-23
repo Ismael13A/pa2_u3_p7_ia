@@ -2,8 +2,12 @@ package ec.edu.uce.avanzada;
 
 import java.time.LocalDate;
 
+import ec.edu.uce.avanzada.application.CedulaService;
+import ec.edu.uce.avanzada.application.PapeletaVotacionService;
 import ec.edu.uce.avanzada.application.PasaporteService;
 import ec.edu.uce.avanzada.application.PersonaService;
+import ec.edu.uce.avanzada.domain.model.Cedula;
+import ec.edu.uce.avanzada.domain.model.PapeletaVotacion;
 import ec.edu.uce.avanzada.domain.model.Pasaporte;
 import ec.edu.uce.avanzada.domain.model.Persona;
 import io.quarkus.runtime.Quarkus;
@@ -17,6 +21,10 @@ public class Main implements QuarkusApplication {
     private PersonaService personaService;
     @Inject
     private PasaporteService pasaporteService;
+    @Inject
+    private CedulaService cedulaService;
+    @Inject
+    private PapeletaVotacionService papeletaVotacionService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -48,12 +56,33 @@ public class Main implements QuarkusApplication {
         this.pasaporteService.insertar(pas2);
 
         System.out.println(pas2.toString());
-         */
+        
 
         Persona persona = this.personaService.buscarPorId(1);
         Pasaporte pasaporte = this.pasaporteService.buscarPorId(3);
         System.out.println(persona);
         System.out.println(pasaporte);
+        */
+
+        Cedula c1 = new Cedula();
+        c1.setApellido("Caranqui");
+        c1.setNombre("Juan");
+        c1.setNumeroCedula("1717171717");
+        //this.cedulaService.insertar(c1);
+
+        PapeletaVotacion p1= new PapeletaVotacion();
+        p1.setCanton("Pedro Moncayo");
+        p1.setCedula(c1);
+        p1.setNumeroCertificado("6458585");
+        p1.setProvincia("Pichincha");
+        this.papeletaVotacionService.insertar(p1);
+
+        Cedula cedula = this.cedulaService.buscarPorId(1);
+        System.out.println(cedula);
+        PapeletaVotacion papeletaVotacion= this.papeletaVotacionService.buscarPorId(1);
+        System.out.println(papeletaVotacion);
+
+
         return 0;   
     }
 }
