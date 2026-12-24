@@ -28,7 +28,7 @@ public class Pedido {
     //muchos a uno
     //un solo cliente
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "pedi_id_cliente")
     private Cliente cliente;
     //uno a muchos: Cliente (uno)==> Pedidos (muchos) (OneToMany)

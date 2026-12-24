@@ -2,7 +2,11 @@ package ec.edu.uce.avanzada.application;
 
 import ec.edu.uce.avanzada.domain.model.Cliente;
 import ec.edu.uce.avanzada.domain.repository.ClienteRepository;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+@ApplicationScoped
+@Transactional
 
 public class ClienteService {
     @Inject

@@ -45,40 +45,33 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
         System.err.println("Iniciando aplicacion");
         
-        Pasaporte pass = this.pasaporteService.buscarPorId(3);
-        System.out.println(pass.getNumero());
-        System.out.println(pass.getFechaEmision());
+       Cliente cl1 = new Cliente();
+        cl1.setCedula("4886156978");
+        cl1.setNombre("Juan");
 
-        Cliente c1 = new Cliente();
-        c1.setCedula("1717171717");
-        c1.setNombre("Juan");
-        
+        Cliente cl2 = new Cliente();
+        cl2.setCedula("4886452338");
+        cl2.setNombre("Mateo");
 
-        Cliente c2 = new Cliente();
-        c2.setCedula("1818181818");
-        c2.setNombre("Kevin");
-        
-        Pedido p1 = new Pedido();
-        p1.setFecha(LocalDate.now());
-        p1.setNumero("151515");
-        p1.setCliente(c2);
+        Pedido ped1 = new Pedido();
+        ped1.setFecha(LocalDate.now());
+        ped1.setNumero("Pe-001");
+        ped1.setCliente(cl1);
 
-        Pedido p2 = new Pedido();
-        p2.setFecha(LocalDate.now());
-        p2.setNumero("151515");
-        p2.setCliente(c1);
+        Pedido ped2 = new Pedido();
+        ped2.setFecha(LocalDate.now());
+        ped2.setNumero("Pe-002");
+        ped2.setCliente(cl1);
 
         List<Pedido> pedidos = new ArrayList<>();
-        pedidos.add(p1);
-        pedidos.add(p2);
+        pedidos.add(ped1);
+        pedidos.add(ped2);
 
-        c1.setPedidos(pedidos);
+        cl1.setPedidos(pedidos);
+    
 
-        this.clienteService.insertar(c1);
-        this.clienteService.insertar(c2);
-
-        this.pedidoService.insertar(p1);
-        this.pedidoService.insertar(p2);
+        this.clienteService.insertar(cl1);
+        this.clienteService.insertar(cl2);
 
         return 0;   
     }
